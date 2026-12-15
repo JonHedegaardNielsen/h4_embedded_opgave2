@@ -1,13 +1,9 @@
+# Dokumentation – Opgave 2
 
-# opgave1
+For at bruge UART1 har jeg lavet to nye funktioner: `uart1_init` og `uart1_putchar`.
 
-## Structure
+Forskellen på funktionerne til UART0 og UART1 er, at de bruger forskellige registre. Jeg bruger input fra UART0 og skriver outputtet til både UART0 og UART1.
 
-| Path                       | Purpose                                                                                                                             |
-|----------------------------|-------------------------------------------------------------------------------------------------------------------------------------|
-| _build                     | The [CMake build tree](https://cmake.org/cmake/help/latest/manual/cmake.1.html#introduction-to-cmake-buildsystems), can be deleted. |
-| cmake                      | Generated [CMake](https://cmake.org/) files. May be deleted if user.cmake has not been added                                        |
-| .vscode                    | See [VSCode](https://code.visualstudio.com/docs/getstarted/settings)                                                                |
-| .vscode/settings.json      | Workspace specific settings                                                                                                         |
-| .vscode/opgave1.mplab.json | The MPLAB project file, should not be deleted                                                                                       |
-| out                        | Final build artifacts                                                                                                               |
+I funktionen `setupTimer` returnerer vi en pointer til en struct, der indeholder den forløbne tid og et flag, som angiver, om timeren er udløbet.
+
+Når timeren udløber, skriver vi tiden ud og nulstiller flaget.
